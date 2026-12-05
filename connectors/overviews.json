@@ -7798,7 +7798,9 @@
           "resources": [
             "suppliers",
             "bills",
-            "bill-payments"
+            "bill-payments",
+            "expenses",
+            "purchase-orders"
           ]
         }
       ],
@@ -8897,38 +8899,29 @@
         {
           "apideck": "Docs provided",
           "area": "Apply for Partnership / OAuth Credentials",
-          "consumer": null,
           "customer": "✓"
         },
         {
-          "apideck": null,
           "area": "Request Sandbox",
-          "consumer": null,
           "customer": "✓"
         },
         {
-          "apideck": null,
           "area": "Add Credentials to Apideck",
-          "consumer": null,
           "customer": "✓"
         },
         {
           "apideck": "Handles OAuth flow",
           "area": "Authorize Connection (OAuth)",
-          "consumer": "✓",
-          "customer": null
+          "consumer": "✓"
         },
         {
           "apideck": "Maintains connector",
           "area": "Build via Unified API",
-          "consumer": null,
           "customer": "✓"
         },
         {
           "apideck": "✓ Automatic",
-          "area": "Token Refresh",
-          "consumer": null,
-          "customer": null
+          "area": "Token Refresh"
         },
         {
           "apideck": "Logs & alerts",
@@ -10290,7 +10283,9 @@
           "resources": [
             "bills",
             "bill-payments",
-            "suppliers"
+            "suppliers",
+            "purchase-orders",
+            "aged-creditors"
           ]
         },
         {
@@ -10448,7 +10443,8 @@
           "resources": [
             "suppliers",
             "bills",
-            "bill-payments"
+            "bill-payments",
+            "purchase-orders"
           ]
         },
         {
@@ -12850,6 +12846,13 @@
           "resources": [
             "suppliers",
             "bills"
+          ]
+        },
+        {
+          "name": "Reports",
+          "resources": [
+            "aged-debtors",
+            "aged-creditors"
           ]
         },
         {
