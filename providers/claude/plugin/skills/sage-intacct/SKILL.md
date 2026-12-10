@@ -38,8 +38,8 @@ Access Sage Intacct through Apideck's **Accounting** unified API — one of 34 A
 - **Apideck-managed credentials:** not available — You supply the Sender ID once at integration level, and each consumer supplies their own Sage Intacct company login.
 - **Account type required:** Sage Intacct with Web Services subscription enabled
 - **Consumer access level:** Any Sage Intacct user with Web Services enabled and the Sender ID authorized in their company
-- **Sandbox:** available — Sage provisions a sandbox with its own Sender ID on contract execution. Apideck's temporary shared sandbox requires an enterprise contract.
-- **Costs:** Sage Intacct Marketplace Partner Program membership is $2,500/year, plus $0.015 per API call once your consumers are live. Effective August 2026.
+- **Sandbox:** available — Sage provisions a developer environment and restricted Sender ID after the partner agreement. Apideck's temporary shared sandbox needs an enterprise contract.
+- **Costs:** Partner Program membership is $2,500/year, plus $0.015 per API call once your consumers are live; a monthly credit covers the first $1,000 (about 66,666 calls).
 - **Rate limits:** Sage Performance Tier 1 (default): 100K API transactions/month. One API plus one offline report job per company; a third waits 30s and errors if no spot opens.
 - **Authentication:** Sender ID plus each company's Web Services login (Company ID, User ID, password), exchanged for an XML Web Services session; not OAuth.
 - **Webhooks:** Virtual webhooks — created and updated events across 9 resource families; deleted events for invoices, bills, payments, bill payments and ledger accounts.
@@ -48,7 +48,7 @@ Access Sage Intacct through Apideck's **Accounting** unified API — one of 34 A
 
 - Sage titles this surface "About the XML API (Legacy)" and steers new work to REST. No sunset is announced and existing integrations stay supported, but legacy functions get no enhancements and individual legacy objects have been retired — weigh that on a long-term build.
 - If a consumer skips authorizing your Sender ID in their company's Web Services settings, every call fails with errorno XL03000006, "Invalid Web Services Authorization", naming the unauthorized Sender ID.
-- Approval process is multi-step (security questionnaire, discovery meeting, contract execution, development, API review, technical documentation, live demo call).
+- Sage's approval includes a Vendor Risk Assessment that requires cyber liability insurance and a named security contact, and is the longest step. A Become a Partner form and Discovery Questionnaire come first; a final API review and live demo come before go-live.
 - Multi-entity companies require the entity/location ID in API calls — misconfiguration causes data access failures.
 - Delete events are read from the company audit trail; if the Web Services user cannot read it, no delete events are sent. Customers, suppliers, items and tax rates never send deletes, and a delete can arrive twice or one sync late.
 
