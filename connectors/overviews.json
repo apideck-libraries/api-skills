@@ -7798,7 +7798,9 @@
           "resources": [
             "suppliers",
             "bills",
-            "bill-payments"
+            "bill-payments",
+            "expenses",
+            "purchase-orders"
           ]
         }
       ],
@@ -8897,38 +8899,29 @@
         {
           "apideck": "Docs provided",
           "area": "Apply for Partnership / OAuth Credentials",
-          "consumer": null,
           "customer": "✓"
         },
         {
-          "apideck": null,
           "area": "Request Sandbox",
-          "consumer": null,
           "customer": "✓"
         },
         {
-          "apideck": null,
           "area": "Add Credentials to Apideck",
-          "consumer": null,
           "customer": "✓"
         },
         {
           "apideck": "Handles OAuth flow",
           "area": "Authorize Connection (OAuth)",
-          "consumer": "✓",
-          "customer": null
+          "consumer": "✓"
         },
         {
           "apideck": "Maintains connector",
           "area": "Build via Unified API",
-          "consumer": null,
           "customer": "✓"
         },
         {
           "apideck": "✓ Automatic",
-          "area": "Token Refresh",
-          "consumer": null,
-          "customer": null
+          "area": "Token Refresh"
         },
         {
           "apideck": "Logs & alerts",
@@ -9667,7 +9660,9 @@
             "departments",
             "locations",
             "tracking-categories",
-            "projects"
+            "projects",
+            "time-entries",
+            "employees"
           ]
         },
         {
@@ -10153,16 +10148,16 @@
       "apideck_credentials_note": "You supply the Sender ID once at integration level, and each consumer supplies their own Sage Intacct company login.",
       "authentication_note": "Sender ID plus each company's Web Services login (Company ID, User ID, password), exchanged for an XML Web Services session; not OAuth.",
       "consumer_access_level": "Any Sage Intacct user with Web Services enabled and the Sender ID authorized in their company",
-      "costs": "Sage Intacct Marketplace Partner Program membership is $2,500/year, plus $0.015 per API call once your consumers are live. Effective August 2026.",
+      "costs": "Partner Program membership is $2,500/year, plus $0.015 per API call once your consumers are live; a monthly credit covers the first $1,000 (about 66,666 calls).",
       "difficulty": "involved",
       "difficulty_reason": "Partnership + Custom Auth + Multiple Approvals",
       "environment_notes": [
         {
-          "description": "The sandbox Sender ID is provisioned by Sage Intacct after contract execution. The Apideck temporary shared sandbox uses Apideck’s own Sender ID.",
+          "description": "Sage provisions a developer environment and a restricted Sender ID once the partner agreement is signed. The Apideck temporary shared sandbox uses Apideck’s own Sender ID.",
           "environment": "Sandbox"
         },
         {
-          "description": "⚠️ Sandbox Sender ID credentials are separate from production — do not use sandbox Sender IDs with production consumer accounts.",
+          "description": "At go-live, Sage un-restricts the same Sender ID for production use; there is no separate production Sender ID. Apideck's shared sandbox Sender ID cannot be used with production consumer accounts.",
           "environment": "Production"
         }
       ],
@@ -10196,7 +10191,7 @@
       "important_to_know": [
         "Sage titles this surface \"About the XML API (Legacy)\" and steers new work to REST. No sunset is announced and existing integrations stay supported, but legacy functions get no enhancements and individual legacy objects have been retired — weigh that on a long-term build.",
         "If a consumer skips authorizing your Sender ID in their company's Web Services settings, every call fails with errorno XL03000006, \"Invalid Web Services Authorization\", naming the unauthorized Sender ID.",
-        "Approval process is multi-step (security questionnaire, discovery meeting, contract execution, development, API review, technical documentation, live demo call).",
+        "Sage's approval includes a Vendor Risk Assessment that requires cyber liability insurance and a named security contact, and is the longest step. A Become a Partner form and Discovery Questionnaire come first; a final API review and live demo come before go-live.",
         "Multi-entity companies require the entity/location ID in API calls — misconfiguration causes data access failures.",
         "Delete events are read from the company audit trail; if the Web Services user cannot read it, no delete events are sent. Customers, suppliers, items and tax rates never send deletes, and a delete can arrive twice or one sync late."
       ],
@@ -10212,7 +10207,11 @@
           "customer": "✓"
         },
         {
-          "area": "Complete Security Questionnaire",
+          "area": "Complete Discovery Questionnaire",
+          "customer": "✓"
+        },
+        {
+          "area": "Complete Vendor Risk Assessment",
           "customer": "✓"
         },
         {
@@ -10255,6 +10254,10 @@
           "customer": "✓"
         },
         {
+          "area": "Obtain Go-Live Approval from Sage",
+          "customer": "✓"
+        },
+        {
           "apideck": "Logs & alerts",
           "area": "Monitor Connections",
           "consumer": "Can revoke anytime",
@@ -10262,7 +10265,7 @@
         }
       ],
       "sandbox_available": true,
-      "sandbox_note": "Sage provisions a sandbox with its own Sender ID on contract execution. Apideck's temporary shared sandbox requires an enterprise contract.",
+      "sandbox_note": "Sage provisions a developer environment and restricted Sender ID after the partner agreement. Apideck's temporary shared sandbox needs an enterprise contract.",
       "supported_resource_categories": [
         {
           "name": "Core Financial",
@@ -10290,7 +10293,9 @@
           "resources": [
             "bills",
             "bill-payments",
-            "suppliers"
+            "suppliers",
+            "purchase-orders",
+            "aged-creditors"
           ]
         },
         {
@@ -10448,7 +10453,8 @@
           "resources": [
             "suppliers",
             "bills",
-            "bill-payments"
+            "bill-payments",
+            "purchase-orders"
           ]
         },
         {
@@ -11820,7 +11826,7 @@
           "environment": "Test"
         },
         {
-          "description": "Production uses a different set of integration credentials, issued once Netvisor has validated your finished integration. ⚠️ Test credentials CANNOT be used with production accounts.",
+          "description": "Production uses a different set of integration credentials, issued once Netvisor has validated your finished integration, and a different host. Set the connection's Environment to Production so requests go to the production host; without it they go to the test host and production credentials fail. ⚠️ Test credentials CANNOT be used with production accounts.",
           "environment": "Production"
         }
       ],
@@ -12850,6 +12856,13 @@
           "resources": [
             "suppliers",
             "bills"
+          ]
+        },
+        {
+          "name": "Reports",
+          "resources": [
+            "aged-debtors",
+            "aged-creditors"
           ]
         },
         {
