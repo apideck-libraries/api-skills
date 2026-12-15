@@ -47,7 +47,7 @@ Access Workday through Apideck's **Accounting, HRIS, ATS** unified API — one o
 **Important to know:**
 
 - Permission setup differs per Unified API: the consumer's Workday admin grants domain security policies separately for HRIS (13+), ATS (11+) and Accounting (22+), plus Business Process Security Policy edits before any write succeeds.
-- Accounting writes are worktag-gated: invoices and purchase orders reject line items without a cost-center worktag (tracking_categories.id), and journal entries silently fall back to draft without one.
+- Accounting writes are worktag-gated: on invoice and purchase order lines, send the cost center as tracking_categories id (optional parent_id sets another worktag type); without one Workday can apply its default. Journal entries without a cost center silently fall back to draft.
 - AP bills cannot be incrementally synced: Workday returns empty updated_at/created_at on Bills and rejects filter[updated_since] with an UnsupportedFiltersError, so plan full re-fetches.
 
 > Facts synced from Apideck's connector metadata API — `GET /connector/connectors/workday` (`overview` field) is the live, authoritative version.
