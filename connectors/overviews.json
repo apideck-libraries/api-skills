@@ -9676,7 +9676,7 @@
           ]
         }
       ],
-      "webhooks": "Native — invoice, customer, and payment events (20+ event types)"
+      "webhooks": "Native — created/updated/deleted for 15 entities (invoices, bills, payments, customers and more). Own Intuit app only, entities ticked on its Webhooks page."
     },
     "recruitee": {
       "account_type_required": "Recruitee account on a plan with API access. The token belongs to one company; an owner with several companies needs one token per company.",

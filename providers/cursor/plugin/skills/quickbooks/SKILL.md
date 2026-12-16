@@ -41,7 +41,7 @@ Access QuickBooks through Apideck's **Accounting** unified API — one of 34 Acc
 - **Costs:** Reads are metered, writes are not: Builder is free with 500K CorePlus calls/month then blocks; Silver $300/month includes 1M.
 - **Rate limits:** 500 requests/minute per company (realm) and 10 concurrent requests/second per realm and app. Enforced on every tier; upgrading does not raise them.
 - **Authentication:** Authorization Code flow.
-- **Webhooks:** Native — invoice, customer, and payment events (20+ event types)
+- **Webhooks:** Native — created/updated/deleted for 15 entities (invoices, bills, payments, customers and more). Own Intuit app only, entities ticked on its Webhooks page.
 
 **Important to know:**
 
