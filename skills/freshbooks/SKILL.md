@@ -47,7 +47,7 @@ Access FreshBooks through Apideck's **Accounting** unified API — one of 34 Acc
 
 - The FreshBooks Bills API is still in beta, so the accounts-payable side rides on an interface FreshBooks has not finalised yet.
 - A customisable chart of accounts is only available on FreshBooks' Plus, Premium and Select plans, so a consumer on Lite exposes just the default accounts — two customers on different plans can return different ledger-account data.
-- One FreshBooks login can hold several Businesses, but a connection covers exactly one of them — a customer spanning multiple entities needs a separate connection per Business.
+- One FreshBooks login can hold several Businesses. The Business setting is the default; the integration can select another Business of the login per request with the x-apideck-company-id header. Virtual webhooks stay on the Business setting.
 
 > Facts synced from Apideck's connector metadata API — `GET /connector/connectors/freshbooks` (`overview` field) is the live, authoritative version.
 
