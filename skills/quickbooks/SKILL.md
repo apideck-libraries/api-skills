@@ -39,7 +39,7 @@ Access QuickBooks through Apideck's **Accounting** unified API — one of 34 Acc
 - **Consumer access level:** Any user with QuickBooks Online access (Admin recommended for full data access)
 - **Sandbox:** available ([signup](https://developer.intuit.com/app/developer/qbo/docs/develop/sandboxes)) — Free sandbox via Intuit Developer Portal (up to 10 companies, valid for 2 years).
 - **Costs:** Reads are metered, writes are not: Builder is free with 500K CorePlus calls/month then blocks; Silver $300/month includes 1M.
-- **Rate limits:** 500 requests/minute per company (realm) and 10 concurrent requests/second per realm and app. Enforced on every tier; upgrading does not raise them.
+- **Rate limits:** 500 requests/minute per company (realm) and 10 requests/second per realm and app. Enforced on every tier; upgrading does not raise them.
 - **Authentication:** Authorization Code flow.
 - **Webhooks:** Native — created/updated/deleted for 15 entities (invoices, bills, payments, customers and more). Own Intuit app only, entities ticked on its Webhooks page.
 

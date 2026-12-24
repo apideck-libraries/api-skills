@@ -39,7 +39,7 @@ Access Intuit Enterprise Suite through Apideck's **Accounting** unified API — 
 - **Consumer access level:** Any user with Intuit Enterprise Suite access can authorize (Admin recommended for full data access)
 - **Sandbox:** available ([signup](https://developer.intuit.com/app/developer/qbo/docs/develop/sandboxes)) — QuickBooks Online sandbox companies, plus a dedicated single-entity Intuit Enterprise Suite sandbox, available from the Builder tier.
 - **Costs:** Free at the Builder tier (500,000 CorePlus read calls/month); paid tiers from $300/month (Silver) to $1,700/month (Gold) for higher volumes.
-- **Rate limits:** 500 requests/minute per company (realm), 10 concurrent per second; batch 120/minute (30 operations max). Paid tiers do not raise these limits.
+- **Rate limits:** 500 requests/minute per company (realm), 10 requests/second per realm and app; batch 120/minute (30 operations max). Paid tiers do not raise these limits.
 - **Authentication:** Authorization Code flow. Custom scopes supported.
 - **Webhooks:** Native — 13 event families including invoice, bill, payment, customer, and supplier (created/updated/deleted).
 

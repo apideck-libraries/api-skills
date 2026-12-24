@@ -5606,7 +5606,7 @@
       "partnership_portal_name": "Intuit Developer Account",
       "partnership_required": true,
       "partnership_url": "https://developer.intuit.com/app/developer/homepage",
-      "rate_limits": "500 requests/minute per company (realm), 10 concurrent per second; batch 120/minute (30 operations max). Paid tiers do not raise these limits.",
+      "rate_limits": "500 requests/minute per company (realm), 10 requests/second per realm and app; batch 120/minute (30 operations max). Paid tiers do not raise these limits.",
       "responsibility_matrix": [
         {
           "area": "Create Intuit Developer Account",
@@ -9576,7 +9576,7 @@
       "partnership_portal_name": "Intuit Developer Portal",
       "partnership_required": true,
       "partnership_url": "https://developer.intuit.com/app/developer/homepage",
-      "rate_limits": "500 requests/minute per company (realm) and 10 concurrent requests/second per realm and app. Enforced on every tier; upgrading does not raise them.",
+      "rate_limits": "500 requests/minute per company (realm) and 10 requests/second per realm and app. Enforced on every tier; upgrading does not raise them.",
       "responsibility_matrix": [
         {
           "area": "Create Intuit Developer Account",
@@ -12745,6 +12745,7 @@
           "resources": [
             "bills",
             "bill-payments",
+            "bill-payment-runs",
             "bill-credit-notes",
             "suppliers",
             "purchase-orders",
