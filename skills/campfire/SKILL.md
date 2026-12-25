@@ -37,20 +37,22 @@ Access Campfire through Apideck's **Accounting** unified API — one of 34 Accou
 
 ## At a glance
 
-- **Implementation difficulty:** moderate — API Key authentication — the consumer creates a dedicated API user and key in Campfire
+- **Implementation difficulty:** moderate — API key authentication: the consumer creates the key in Campfire
 - **Vendor partnership required:** no ([developer portal](https://hi.meetcampfire.com/partnerships)) — The Campfire Partner Program is a commercial referral programme, unrelated to API access.
 - **Apideck-managed credentials:** not available — Each consumer supplies their own Campfire API key.
 - **Account type required:** Campfire account (any plan)
-- **Consumer access level:** Admin role on a dedicated API user (full read and write); clerk or view only for narrower integrations.
-- **Sandbox:** available — On request — Campfire has publicly said it provisions evaluation sandboxes; there is no documented self-service signup, so ask Campfire.
+- **Consumer access level:** A Super Admin creates the key; its role must allow everything the integration reads and writes.
+- **Sandbox:** available — On request: the Campfire team sets up a sandbox workspace.
 - **Costs:** No public price list — Campfire pricing is quote-based and no free tier is documented. No separate fee for API access is documented either.
-- **Rate limits:** 5 requests/second per API user, shared across all endpoints; exceeding it returns 429 with a Retry-After header.
-- **Authentication:** The consumer supplies a token sent as an Authorization: Token <key> header. Not OAuth; the key is static with no documented expiry.
+- **Rate limits:** 10 requests/second per API user, shared across all endpoints; exceeding it returns 429 with a Retry-After header.
+- **Authentication:** The consumer supplies a token sent as an Authorization: Token <key> header. Not OAuth; API keys do not expire.
 - **Webhooks:** No webhooks — neither native nor virtual; poll for changes. Campfire's own API offers webhook subscriptions, but this connector does not use them.
 
 **Important to know:**
 
-- Consumers generate their own API key in Campfire account settings, and it is displayed only once — it must be copied immediately.
+- Campfire displays the API key only once, so it must be copied immediately.
+- An Entity is required to create bank feed accounts, bills and invoices.
+- A bank feed statement replaces the account balance and, by default, posts a journal entry for each transaction.
 
 > Facts synced from Apideck's connector metadata API — `GET /connector/connectors/campfire` (`overview` field) is the live, authoritative version.
 
