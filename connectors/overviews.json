@@ -1874,18 +1874,18 @@
       "account_type_required": "Campfire account (any plan)",
       "apideck_credentials_available": false,
       "apideck_credentials_note": "Each consumer supplies their own Campfire API key.",
-      "authentication_note": "The consumer supplies a token sent as an Authorization: Token <key> header. Not OAuth; the key is static with no documented expiry.",
-      "consumer_access_level": "Admin role on a dedicated API user (full read and write); clerk or view only for narrower integrations.",
+      "authentication_note": "The consumer supplies a token sent as an Authorization: Token <key> header. Not OAuth; API keys do not expire.",
+      "consumer_access_level": "A Super Admin creates the key; its role must allow everything the integration reads and writes.",
       "costs": "No public price list — Campfire pricing is quote-based and no free tier is documented. No separate fee for API access is documented either.",
       "difficulty": "moderate",
-      "difficulty_reason": "API Key authentication — the consumer creates a dedicated API user and key in Campfire",
+      "difficulty_reason": "API key authentication: the consumer creates the key in Campfire",
       "environment_notes": [
         {
-          "description": "Campfire declares one API server, so testing and production share the same credential shape — one API key, whichever Campfire account you point it at.",
+          "description": "Sandbox and production workspaces use the same API host. Each workspace has its own API key.",
           "environment": "Single environment"
         },
         {
-          "description": "Whether you test against an evaluation sandbox Campfire provisions for you or a Campfire account you already control, the credential is the same kind of API key — there is no separate development key. Both hold live data, so treat anything the integration writes as production data.",
+          "description": "Use the API key of the sandbox workspace. A key from a production workspace writes to live data.",
           "environment": "Testing"
         }
       ],
@@ -1897,20 +1897,18 @@
         }
       ],
       "important_to_know": [
-        "Consumers generate their own API key in Campfire account settings, and it is displayed only once — it must be copied immediately."
+        "Campfire displays the API key only once, so it must be copied immediately.",
+        "An Entity is required to create bank feed accounts, bills and invoices.",
+        "A bank feed statement replaces the account balance and, by default, posts a journal entry for each transaction."
       ],
       "partnership_note": "The Campfire Partner Program is a commercial referral programme, unrelated to API access.",
       "partnership_required": false,
       "partnership_url": "https://hi.meetcampfire.com/partnerships",
-      "rate_limits": "5 requests/second per API user, shared across all endpoints; exceeding it returns 429 with a Retry-After header.",
+      "rate_limits": "10 requests/second per API user, shared across all endpoints; exceeding it returns 429 with a Retry-After header.",
       "responsibility_matrix": [
         {
           "area": "Enable the Campfire Connector",
           "customer": "✓ Via Apideck Dashboard"
-        },
-        {
-          "area": "Create the Campfire API User",
-          "consumer": "✓"
         },
         {
           "area": "Generate & Supply the API Key in Vault",
@@ -1933,7 +1931,7 @@
         }
       ],
       "sandbox_available": true,
-      "sandbox_note": "On request — Campfire has publicly said it provisions evaluation sandboxes; there is no documented self-service signup, so ask Campfire.",
+      "sandbox_note": "On request: the Campfire team sets up a sandbox workspace.",
       "webhooks": "No webhooks — neither native nor virtual; poll for changes. Campfire's own API offers webhook subscriptions, but this connector does not use them."
     },
     "cascade-hr": {
