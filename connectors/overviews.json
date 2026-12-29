@@ -10284,7 +10284,8 @@
             "customers",
             "payments",
             "credit-notes",
-            "sales-orders"
+            "sales-orders",
+            "aged-debtors"
           ]
         },
         {
